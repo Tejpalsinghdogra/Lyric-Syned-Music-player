@@ -12,15 +12,18 @@ public abstract class ParentMP {
         this.filepath = filepath;
     }
 
-    void setup() {
-        try{
-            Scanner sobj = new Scanner(System.in);
+    void setup(Scanner sobj) {
+        try {
             File file = new File(filepath);
+            if (!file.exists()) {
+                System.out.println("Error: File not found at " + file.getAbsolutePath());
+                return;
+            }
             AudioInputStream aobj = AudioSystem.getAudioInputStream(file);
-            Clip clip= AudioSystem.getClip();
+            Clip clip = AudioSystem.getClip();
             clip.open(aobj);
 
-            while(true){
+            while (true) {
                 System.out.println("******************");
                 System.out.println("Audio file found");
                 System.out.println("******************");
@@ -29,10 +32,10 @@ public abstract class ParentMP {
                 System.out.println("3. Reset");
                 System.out.println("4. Exit");
                 System.out.println();
-                int choice= sobj.nextInt();
+                int choice = sobj.nextInt();
                 sobj.nextLine();
 
-                switch(choice){
+                switch (choice) {
                     case 1:
                         clip.start();
                         print();
@@ -44,7 +47,7 @@ public abstract class ParentMP {
                         clip.setMicrosecondPosition(0);
                         break;
                     case 4:
-                        System.out.println("Exiting program");
+                        System.out.println("Returning to main menu...");
                         clip.stop();
                         return;
 
@@ -52,22 +55,18 @@ public abstract class ParentMP {
                         System.out.println("Bhaijaan sahi akshar bhare!");
                 }
             }
-        }
-        catch (UnsupportedAudioFileException e) {
-            System.out.println("The audio file is unsupported");
-        }
-        catch (IOException e) {
-            System.out.println("An error has occured");
-        }
-        catch (LineUnavailableException e){
-            System.out.println("The line isn't available");
-        }
-        catch(NoSuchElementException e){
-            System.out.println("Program exited");
+        } catch (UnsupportedAudioFileException e) {
+            System.out.println("The audio file is unsupported: " + e.getMessage());
+        } catch (IOException e) {
+            System.out.println("An error has occured: " + e.getMessage());
+        } catch (LineUnavailableException e) {
+            System.out.println("The line isn't available: " + e.getMessage());
+        } catch (NoSuchElementException e) {
+            System.out.println("Program exited unexpectedly");
         }
     }
 
-    void print(){
+    void print() {
         System.out.println("Lyrics would be here");
     }
 }
